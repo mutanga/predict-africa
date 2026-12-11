@@ -1,0 +1,12 @@
+{
+  "name": "predict.africa — Collective Intelligence",
+  "short_name": "predict.africa",
+  "description": "Predict Tomorrow. Understand Today. Free forecasting with Predict Points.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F9FC",
+  "theme_color": "#071426",
+  "lang": "en",
+  "icons": [{"src":"/manus-storage/public/predict-africa-app-icon_d0e2fbef.png","sizes":"1024x1024","type":"image/png","purpose":"any"}]
+}

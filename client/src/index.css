@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./phase1.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+ --radius: .55rem; --background:#FFFFFF; --foreground:#071426; --card:#FFFFFF; --card-foreground:#071426;
+ --popover:#FFFFFF; --popover-foreground:#071426; --primary:#00875A; --primary-foreground:#FFFFFF;
+ --secondary:#F1F5F9; --secondary-foreground:#071426; --muted:#F7F9FC; --muted-foreground:#64748B;
+ --accent:#EAF8F2; --accent-foreground:#006C48; --destructive:#C43C4D; --destructive-foreground:#FFFFFF;
+ --border:#E3E9EF; --input:#E3E9EF; --ring:#00B878; --chart-1:#00B878; --chart-2:#00B8B0; --chart-3:#FFD23F; --chart-4:#64748B; --chart-5:#E85D68;
+ --sidebar:#F7F9FC; --sidebar-foreground:#071426; --sidebar-primary:#00875A; --sidebar-primary-foreground:#FFFFFF; --sidebar-accent:#EAF8F2; --sidebar-accent-foreground:#006C48; --sidebar-border:#E3E9EF; --sidebar-ring:#00B878;
+ --brand-emerald:#00B878; --brand-teal:#00B8B0; --brand-gold:#FFD23F; --navy:#071426; --ocean:#0D2035;
+}
+.dark {
+ --background:#071426; --foreground:#F7F9FC; --card:#0D2035; --card-foreground:#F7F9FC; --popover:#0D2035; --popover-foreground:#F7F9FC;
+ --primary:#00B878; --primary-foreground:#071426; --secondary:#152D44; --secondary-foreground:#F7F9FC;
+ --muted:#0D2035; --muted-foreground:#A5B4C5; --accent:#123C34; --accent-foreground:#6AE0B0;
+ --destructive:#E85D68; --destructive-foreground:#071426; --border:#233A50; --input:#233A50;
+ --sidebar:#0D2035; --sidebar-foreground:#F7F9FC; --sidebar-primary:#00B878; --sidebar-primary-foreground:#071426; --sidebar-accent:#152D44; --sidebar-accent-foreground:#F7F9FC; --sidebar-border:#233A50;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    font-family: Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  /**
+   * Custom container utility that centers content and adds responsive padding.
+   *
+   * This overrides Tailwind's default container behavior to:
+   * - Auto-center content (mx-auto)
+   * - Add responsive horizontal padding
+   * - Set max-width for large screens
+   *
+   * Usage: <div className="container">...</div>
+   *
+   * For custom widths, use max-w-* utilities directly:
+   * <div className="max-w-6xl mx-auto px-4">...</div>
+   */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem; /* 16px - mobile padding */
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem; /* 24px - tablet padding */
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem; /* 32px - desktop padding */
+      padding-right: 2rem;
+      max-width: 1280px; /* Standard content width */
+    }
+  }
+}
